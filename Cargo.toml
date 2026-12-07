@@ -47,7 +47,10 @@ rusqlite = { version = "0.40", features = ["bundled"] }
 
 # The HTTP to Google's OAuth endpoints. rustls (ring) with bundled roots, so
 # the static musl build needs no system TLS library.
-ureq = { version = "3", default-features = false, features = ["rustls"] }
+# ureq's own `rustls` feature means aws-lc-rs since 3.6, C that does not link
+# into the static musl build, so ureq gets no provider and the plugin installs
+# ring (`rustls` above) as the process default before building its agent.
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
 
 [dev-dependencies]
 tempfile = "3"

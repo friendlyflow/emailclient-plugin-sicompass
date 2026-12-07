@@ -209,10 +209,12 @@ fn tls_config() -> Arc<rustls::ClientConfig> {
             let roots = rustls::RootCertStore {
                 roots: webpki_roots::TLS_SERVER_ROOTS.to_vec(),
             };
+            // ring is deprecated for lacking post-quantum key exchange, a cost
+            // taken knowingly: aws-lc-rs does not link into the musl build.
+            #[allow(deprecated)]
+            let provider = rustls::crypto::ring::default_provider();
             Arc::new(
-                rustls::ClientConfig::builder_with_provider(Arc::new(
-                    rustls::crypto::ring::default_provider(),
-                ))
+                rustls::ClientConfig::builder_with_provider(Arc::new(provider))
                 .with_safe_default_protocol_versions()
                 .expect("ring supports the default protocol versions")
                 .with_root_certificates(roots)

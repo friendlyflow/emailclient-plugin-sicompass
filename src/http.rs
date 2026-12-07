@@ -39,6 +39,11 @@ impl Default for Client {
         use std::sync::OnceLock;
         static AGENT: OnceLock<ureq::Agent> = OnceLock::new();
         let agent = AGENT.get_or_init(|| {
+            // ureq has no crypto provider of its own (see Cargo.toml): install ring
+            // as the process default. Only the first call installs it. ring is
+            // deprecated for lacking post-quantum key exchange, a cost taken knowingly.
+            #[allow(deprecated)]
+            let _ = rustls::crypto::ring::default_provider().install_default();
             ureq::Agent::config_builder()
                 // Google answers errors as JSON with an error status, and the
                 // callers read that JSON.
