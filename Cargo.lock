@@ -325,7 +325,7 @@ checksum = "5ab6bbd053d3cdc62ba3de82aae11530a97bbd5b3a572fbdbcd0f0e545e3ff21"
 
 [[package]]
 name = "emailclient-plugin"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "async-imap",
  "async-trait",

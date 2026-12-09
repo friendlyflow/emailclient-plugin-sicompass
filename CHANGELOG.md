@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.3
+
+- On Windows the plugin needs no Visual C++ Redistributable any more: the C runtime is built into it.
+- Dependencies updated.
+
 ## 0.3.2
 
 - Everything in a message is shown exactly as written. HTML mail becomes plain text with only http and https links live, and no picture or form control. A sent message keeps its own bytes.
