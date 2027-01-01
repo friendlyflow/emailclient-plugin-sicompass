@@ -215,10 +215,10 @@ fn tls_config() -> Arc<rustls::ClientConfig> {
             let provider = rustls::crypto::ring::default_provider();
             Arc::new(
                 rustls::ClientConfig::builder_with_provider(Arc::new(provider))
-                .with_safe_default_protocol_versions()
-                .expect("ring supports the default protocol versions")
-                .with_root_certificates(roots)
-                .with_no_client_auth(),
+                    .with_safe_default_protocol_versions()
+                    .expect("ring supports the default protocol versions")
+                    .with_root_certificates(roots)
+                    .with_no_client_auth(),
             )
         })
         .clone()
