@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.4
+
+- Dependencies updated.
+
 ## 0.3.3
 
 - On Windows the plugin needs no Visual C++ Redistributable any more: the C runtime is built into it.
